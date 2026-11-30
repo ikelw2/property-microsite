@@ -1,0 +1,128 @@
+/* Shared foundations and reusable interface elements. */
+
+/* Consistent element sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Document defaults */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.25rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 1rem/1.7 var(--font-body);
+}
+
+/* Headings and display text */
+h1,
+h2,
+h3,
+.brand {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  overflow-wrap: break-word;
+}
+
+h2 {
+  margin: 1rem 0 1.5rem;
+  font-size: clamp(2.125rem, 3.5vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Interactive element defaults */
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 5px;
+}
+
+.hero :focus-visible,
+.foot :focus-visible {
+  outline-color: var(--color-highlight);
+}
+
+/* Keyboard-only skip link */
+.skip {
+  position: absolute;
+  top: -6.25rem;
+}
+
+.skip:focus {
+  top: 0;
+  z-index: 100;
+  padding: 0.9rem;
+  background: white;
+}
+
+/* Reusable small section label */
+.eyebrow {
+  color: var(--color-primary);
+  font-size: 0.6875rem;
+  font-weight: bold;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+}
+
+/* Reusable call-to-action button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: #101820;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.button.light {
+  background: var(--color-accent);
+  color: #101820;
+}
+
+/* Responsive image defaults */
+figure img {
+  display: block;
+  max-width: 100%;
+  background: var(--color-surface);
+}
+
+/* Accessibility: remove optional motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

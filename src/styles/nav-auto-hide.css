@@ -1,0 +1,104 @@
+/* Behavior paired with scripts/nav-auto-hide.ts. */
+
+/* Header auto-hide animation */
+header {
+  transition: transform 0.25s ease;
+}
+
+header.header-hidden {
+  transform: translateY(-100%);
+}
+
+header:focus-within {
+  transform: translateY(0);
+}
+
+/* Navburger is hidden while the navpanel is inline on desktop */
+.navburger {
+  display: none;
+}
+
+/* Mobile navburger and slide-out navpanel */
+@media (max-width: 56.25rem) {
+  /* Navburger button */
+  .navburger {
+    position: relative;
+    z-index: 101;
+    display: block;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.625rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  /* Three navburger slices animate into a close icon */
+  .navburger .navburgerslice {
+    display: block;
+    width: 1.5rem;
+    height: 0.125rem;
+    margin: 0.3125rem 0;
+    background: var(--color-primary);
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .navburger[aria-expanded='true'] .navburgerslice:nth-child(1) {
+    transform: translateY(0.4375rem) rotate(45deg);
+  }
+
+  .navburger[aria-expanded='true'] .navburgerslice:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navburger[aria-expanded='true'] .navburgerslice:nth-child(3) {
+    transform: translateY(-0.4375rem) rotate(-45deg);
+  }
+
+  /* The desktop links become an off-canvas panel */
+  .navpanel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    width: min(20rem, 85vw);
+    padding: 1.5rem 1.75rem;
+    visibility: hidden;
+    background: var(--color-background);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    transform: translateX(-100%);
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s;
+  }
+
+  .navpanel.open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+}
+
+/* Accessibility: keep state changes but remove animation */
+@media (prefers-reduced-motion: reduce) {
+  header,
+  .navburger .navburgerslice,
+  .navpanel {
+    transition: none;
+  }
+}
+
+/* Navigation controls are unnecessary in print */
+@media print {
+  .navburger {
+    display: none !important;
+  }
+}

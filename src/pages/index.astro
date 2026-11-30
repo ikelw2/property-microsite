@@ -1,0 +1,155 @@
+---
+// this is src/pages/index.astro
+import "../styles/base.css";
+import "../styles/main.css";
+import "../styles/nav-auto-hide.css";
+import "../styles/themes.css";
+---
+
+<!doctype html>
+<html lang="en" data-theme="coastal-heritage">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Professional Building | Your City</title>
+    <meta
+      name="description"
+      content="Explore professional office possibilities at 11 Main Street, Your City."
+    />
+    <!-- Restore the saved theme before rendering the page. No React required. -->
+    <script is:inline>
+      try {
+        const saved = sessionStorage.getItem("professional-building-theme");
+        const allowed = [
+          "coastal-heritage",
+          "coastal-boutique",
+          "downtown-crossroads",
+          "pacific-light",
+          "modern-cornerstone",
+        ];
+        if (allowed.includes(saved))
+          document.documentElement.dataset.theme = saved;
+      } catch {
+        /* The default theme works if browser storage is blocked. */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <div class="header-layout">
+        <a class="brand" href="#main">
+          The Professional Building
+          <small>Your City · Your State</small>
+        </a>
+
+        <button
+          class="navburger"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="navpanel"
+        >
+          <span class="navburgerslice"></span>
+          <span class="navburgerslice"></span>
+          <span class="navburgerslice"></span>
+        </button>
+
+        <!-- These links are inline on desktop and become the nav panel on narrow screens. -->
+        <nav id="navpanel" class="navpanel" aria-label="Main navigation">
+          <a href="#building">The Building</a>
+          <a href="#spaces">Office Spaces</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">11 Main Street · Your City</p>
+          <h1>
+            An enduring address.
+            <br />
+            <em>A new chapter for your practice.</em>
+          </h1>
+          <p>Explore professional office possibilities in Your City.</p>
+          <div class="actions">
+            <a class="button light" href="#contact">
+              Discuss your space →
+            </a>
+          </div>
+        </div>
+        <!-- Optional: place building-exterior.jpg in public/images/ and add:
+        <figure class="hero-image">
+          <img src="/images/building-exterior.jpg" alt="The Professional Building exterior" />
+        </figure>
+        -->
+      </section>
+      <section class="wrap intro" id="building">
+        <div>
+          <p class="eyebrow">The Building</p>
+          <h2>A distinctive setting for your working day.</h2>
+        </div>
+        <div>
+          <p>
+            Five stories of commercial office space at 11 Main Street,
+            Your City, Your State.
+          </p>
+        </div>
+      </section>
+      <section class="spaces" id="spaces">
+        <div class="wrap">
+          <p class="eyebrow">Office possibilities</p>
+          <h2>Space around your requirements.</h2>
+          <p>
+            Office areas may be combined or subdivided by agreement.
+            Configurations, pricing, and availability require confirmation.
+          </p>
+        </div>
+      </section>
+      <section class="contact" id="contact">
+        <div class="wrap">
+          <p class="eyebrow">Contact</p>
+          <h2>Begin a conversation.</h2>
+          <address>
+            11 Main Street
+            <br />
+            Your City, YS 12345
+          </address>
+          <p>
+            Leasing contact details will be added here. Online inquiries are not
+            active.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="brand">The Professional Building</div>
+      <p>Website framework. Property details require confirmation.</p>
+    </footer>
+
+    <div class="theme-toolbar">
+      <div class="theme-picker">
+        <span id="theme-name" aria-live="polite"></span>
+        <button id="theme-next" type="button">
+          Change theme or press T
+        </button>
+      </div>
+    </div>
+
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+
+    <script>
+      import "../scripts/nav-auto-hide";
+      import "../scripts/themes";
+    </script>
+  </body>
+</html>

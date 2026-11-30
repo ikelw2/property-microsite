@@ -1,0 +1,126 @@
+/* Temporary theme preview system paired with scripts/themes.ts. */
+
+/* Default palette: Coastal Heritage */
+:root,
+[data-theme='coastal-heritage'] {
+  --color-primary: #1b3b36;
+  --color-accent: #c06c54;
+  --color-background: #f7f5f0;
+  --color-text: #22252a;
+  --color-surface: #efece5;
+  --color-highlight: #e8b8a8;
+  --color-on-primary: #e5ebe8;
+  --color-border: #ddd8ce;
+  --font-heading: Georgia, serif;
+  --font-body: Arial, sans-serif;
+  --section-spacing: 5.75rem;
+  --heading-weight: 400;
+}
+
+/* Alternate palette: Coastal Boutique */
+[data-theme='coastal-boutique'] {
+  --color-primary: #35556b;
+  --color-accent: #dbc4a2;
+  --color-background: #fbfbf8;
+  --color-text: #293a44;
+  --color-surface: #f0e9dd;
+  --color-highlight: #ecdcc4;
+  --color-on-primary: #fbfbf8;
+  --color-border: #b2bdc2;
+  --font-heading: 'Segoe UI', sans-serif;
+  --font-body: 'Segoe UI', sans-serif;
+  --section-spacing: 6.5rem;
+  --heading-weight: 400;
+}
+
+/* Alternate palette: Downtown Crossroads */
+[data-theme='downtown-crossroads'] {
+  --color-primary: #263238;
+  --color-accent: #f08b73;
+  --color-background: #f7f3eb;
+  --color-text: #252b30;
+  --color-surface: #ebe7dd;
+  --color-highlight: #f8bd8d;
+  --color-on-primary: #f7f3eb;
+  --color-border: #b7b5ae;
+  --font-heading: 'Work Sans', Arial, sans-serif;
+  --font-body: Arial, sans-serif;
+  --section-spacing: 5.75rem;
+  --heading-weight: 700;
+}
+
+/* Alternate palette: Pacific Light */
+[data-theme='pacific-light'] {
+  --color-primary: #2b4c65;
+  --color-accent: #b5945b;
+  --color-background: #faf9f6;
+  --color-text: #293c48;
+  --color-surface: #e7eeeb;
+  --color-highlight: #d8c8a8;
+  --color-on-primary: #faf9f6;
+  --color-border: #b6c0c5;
+  --font-heading: 'Marcellus', Georgia, serif;
+  --font-body: 'Inter', Arial, sans-serif;
+  --section-spacing: 6.5rem;
+  --heading-weight: 400;
+}
+
+/* Alternate palette: Modern Cornerstone */
+[data-theme='modern-cornerstone'] {
+  --color-primary: #162a45;
+  --color-accent: #d97706;
+  --color-background: #ffffff;
+  --color-text: #22252a;
+  --color-surface: #f1f5f9;
+  --color-highlight: #f7c57e;
+  --color-on-primary: #ffffff;
+  --color-border: #b4bdc8;
+  --font-heading: 'Montserrat', Arial, sans-serif;
+  --font-body: 'Work Sans', Arial, sans-serif;
+  --section-spacing: 5.75rem;
+  --heading-weight: 700;
+}
+
+/* Temporary client-facing theme preview controls */
+.theme-toolbar {
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding: 1rem 1.875rem;
+}
+
+.theme-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--color-text);
+  font: 0.75rem/1.4 var(--font-body);
+}
+
+.theme-picker button {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-primary);
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-picker button:hover {
+  background: var(--color-surface);
+}
+
+/* Theme-specific section spacing on smaller screens */
+@media (max-width: 56.25rem) {
+  :root,
+  [data-theme] {
+    --section-spacing: 3.75rem;
+  }
+}
+
+/* Theme preview controls on small phones */
+@media (max-width: 32.5rem) {
+  .theme-toolbar {
+    padding: 0.875rem 1.25rem;
+  }
+}
