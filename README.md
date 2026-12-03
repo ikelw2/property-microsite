@@ -1,3 +1,13 @@
+# Overview of property-microsite 
+
+This repository is a skeleton template, which contains a basic non-interactive front-end (mostly html/css/js as astro files) for a commercial building leasing promotional website. This astro project was designed with deployment to cloudfare workers in mind.
+
+For a project that uses this template, the react components with stored office space vacancy table, and admin panel to edit those database values, are not yet included in this template.
+
+## Note: Below is the standard Astro readme file 
+🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
+---
+
 # Astro Starter Kit: Minimal
 
 ```sh
